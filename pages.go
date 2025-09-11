@@ -159,7 +159,7 @@ func (p *Pages) Rebuild() error {
 	return nil
 }
 
-func (p *Pages) Write(w http.ResponseWriter, r *http.Request, templateName string, data interface{}) error {
+func (p *Pages) Write(w http.ResponseWriter, r *http.Request, templateName string, data any) error {
 	p.mu.RLock()
 	tmpl, ok := p.templates[templateName]
 	p.mu.RUnlock()
@@ -181,9 +181,9 @@ func (p *Pages) Hook(hook HookFn) {
 	p.mu.Unlock()
 }
 
-type HookFn func(http.ResponseWriter, *http.Request, interface{}) interface{}
+type HookFn func(http.ResponseWriter, *http.Request, any) any
 
-var PassthroughHook HookFn = func(_ http.ResponseWriter, _ *http.Request, data interface{}) interface{} {
+var PassthroughHook HookFn = func(_ http.ResponseWriter, _ *http.Request, data any) any {
 	return data
 }
 
