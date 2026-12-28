@@ -1,4 +1,4 @@
-package pages // import "vimagination.zapto.org/pages"
+package pages
 
 import (
 	"errors"
